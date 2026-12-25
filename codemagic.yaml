@@ -1,0 +1,13 @@
+workflows:
+  android-debug-apk:
+    name: Super APK Ustasi v4 (Debug APK)
+    max_build_duration: 20
+    instance_type: linux_x2
+    environment:
+      java: 17
+    scripts:
+      - name: Gradle ile Debug APK derle
+        script: |
+          gradle :app:assembleDebug --no-daemon --stacktrace
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
